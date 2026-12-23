@@ -1,0 +1,2622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Pritha!</title>
+
+    <style>
+
+        /* ================= GENERAL DESIGN ================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #05040d;
+            color: white;
+            font-family: Georgia, "Times New Roman", serif;
+            overflow-x: hidden;
+        }
+
+        button {
+            cursor: pointer;
+            font: inherit;
+        }
+
+
+        /* ================= NIGHT SKY ================= */
+
+        .sky {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    ellipse at 20% 30%,
+                    #302159,
+                    transparent 50%
+                ),
+                radial-gradient(
+                    ellipse at 90% 90%,
+                    #460f3d,
+                    transparent 45%
+                ),
+                linear-gradient(
+                    135deg,
+                    #000000,
+                    #100a25,
+                    #05030c
+                );
+
+            z-index: 0;
+        }
+
+
+        /* ================= COLORFUL STARS ================= */
+
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--color);
+
+            box-shadow: 0 0 10px var(--color);
+
+            animation: twinkle var(--duration)
+                ease-in-out infinite alternate;
+
+            animation-delay: var(--delay);
+        }
+
+        @keyframes twinkle {
+
+            from {
+                opacity: 0.2;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+
+        /* ================= GLOWING MOON ================= */
+
+        .moon {
+            position: absolute;
+
+            top: 20px;
+            left: 20px;
+
+            width: 85px;
+            height: 85px;
+
+            border-radius: 50%;
+
+            background: radial-gradient(
+                circle at 30% 30%,
+                #ffffff,
+                #fff1b5 60%,
+                #e5bd79
+            );
+
+            box-shadow:
+                0 0 25px #fff3b9,
+                0 0 65px #f9d98e80,
+                0 0 130px #ffe0aa60;
+
+            overflow: hidden;
+
+            animation: moonGlow 3s infinite alternate;
+        }
+
+        .moon::before,
+        .moon::after {
+            content: "";
+            position: absolute;
+
+            background: #bc9d7160;
+            border-radius: 50%;
+        }
+
+        .moon::before {
+            width: 23px;
+            height: 23px;
+
+            top: 20px;
+            left: 15px;
+        }
+
+        .moon::after {
+            width: 15px;
+            height: 15px;
+
+            bottom: 18px;
+            right: 18px;
+        }
+
+        @keyframes moonGlow {
+
+            from {
+                filter: brightness(0.9);
+            }
+
+            to {
+                filter: brightness(1.15);
+            }
+        }
+
+
+        /* ================= SHOOTING STAR ================= */
+
+        .shooting-star {
+            position: absolute;
+
+            top: 15%;
+            left: 50%;
+
+            width: 140px;
+            height: 2px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #fff5c5
+            );
+
+            transform: rotate(-35deg);
+
+            animation: shooting 7s infinite;
+        }
+
+        @keyframes shooting {
+
+            0%, 60% {
+                opacity: 0;
+                translate: 0 0;
+            }
+
+            65% {
+                opacity: 1;
+            }
+
+            80%, 100% {
+                opacity: 0;
+                translate: 250px -180px;
+            }
+        }
+
+
+        /* ================================================== */
+        /* CONTINUOUS PARTY PAPERS, SNOW, RIBBONS AND HEARTS   */
+        /* ================================================== */
+
+        .party-container {
+            position: fixed;
+            inset: 0;
+
+            overflow: hidden;
+            pointer-events: none;
+
+            z-index: 0;
+        }
+
+
+        /* ================= COLORFUL PARTY PAPERS ================= */
+
+        .party-paper {
+            position: absolute;
+
+            top: -40px;
+
+            border-radius: 2px;
+            background: var(--color);
+
+            box-shadow: 0 0 6px var(--color);
+
+            animation: paperFall var(--duration)
+                linear infinite;
+
+            animation-delay: var(--delay);
+        }
+
+        @keyframes paperFall {
+
+            0% {
+                transform: translate3d(
+                    0, -30px, 0
+                ) rotate(0deg);
+
+                opacity: 0.8;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate3d(
+                    var(--drift),
+                    calc(100vh + 80px),
+                    0
+                ) rotate(850deg);
+
+                opacity: 0.3;
+            }
+        }
+
+
+        /* ================= COLORFUL RIBBONS ================= */
+
+        .ribbon {
+            position: absolute;
+
+            top: -50px;
+
+            width: 5px;
+            height: 30px;
+
+            border-radius: 8px;
+
+            background: var(--color);
+
+            animation: ribbonFall var(--duration)
+                linear infinite;
+
+            animation-delay: var(--delay);
+        }
+
+        @keyframes ribbonFall {
+
+            0% {
+                transform: translate3d(
+                    0, 0, 0
+                ) rotate(0deg);
+            }
+
+            50% {
+                transform: translate3d(
+                    70px, 50vh, 0
+                ) rotate(350deg);
+            }
+
+            100% {
+                transform: translate3d(
+                    -40px,
+                    calc(100vh + 90px),
+                    0
+                ) rotate(720deg);
+            }
+        }
+
+
+        /* ================= CONTINUOUS SNOWFALL ================= */
+
+        .snowflake {
+            position: absolute;
+
+            top: -40px;
+
+            color: white;
+
+            text-shadow:
+                0 0 6px white,
+                0 0 12px #bdeaff;
+
+            animation: snowFall var(--duration)
+                linear infinite;
+
+            animation-delay: var(--delay);
+        }
+
+        @keyframes snowFall {
+
+            0% {
+                transform: translate3d(
+                    0, 0, 0
+                ) rotate(0deg);
+
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: translate3d(
+                    var(--drift),
+                    calc(100vh + 60px),
+                    0
+                ) rotate(360deg);
+
+                opacity: 0.6;
+            }
+        }
+
+
+        /* ================= FLOATING HEARTS ================= */
+
+        .floating-heart {
+            position: absolute;
+
+            bottom: -40px;
+
+            color: #ff80bd;
+
+            text-shadow: 0 0 15px #ff609d;
+
+            animation: heartFloat var(--duration)
+                linear infinite;
+
+            animation-delay: var(--delay);
+        }
+
+        @keyframes heartFloat {
+
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0;
+            }
+
+            20%, 80% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(
+                    calc(-100vh - 80px)
+                ) rotate(30deg) scale(1.2);
+
+                opacity: 0;
+            }
+        }
+
+
+        /* ================= MAIN VERTICAL CONTAINER ================= */
+
+        .container {
+            position: relative;
+
+            z-index: 1;
+
+            width: 100%;
+            max-width: 1200px;
+
+            min-height: 100vh;
+
+            margin: auto;
+            padding: 60px 25px 35px;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 30px;
+        }
+
+
+        /* ================= BIRTHDAY HEADING ================= */
+
+        .birthday-header {
+            width: 100%;
+
+            text-align: center;
+
+            padding: 15px 0;
+
+            margin-bottom: 10px;
+        }
+
+        .birthday-header h1 {
+            font-size: clamp(40px, 6vw, 85px);
+
+            font-weight: normal;
+            line-height: 1.2;
+
+            margin-bottom: 20px;
+
+            text-shadow: 0 0 30px #ff99c860;
+        }
+
+
+        /* ================= COLORFUL BIRTHDAY NAME ================= */
+
+        .birthday-name {
+            display: inline-block;
+
+            font-size: 1.15em;
+            font-style: italic;
+
+            background: linear-gradient(
+                105deg,
+                #fff0b4,
+                #ff99c8,
+                #bca5ff
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            color: transparent;
+
+            animation: nameGlow 3s infinite alternate;
+        }
+
+        @keyframes nameGlow {
+
+            from {
+                filter: drop-shadow(
+                    0 0 5px #ff99c855
+                );
+            }
+
+            to {
+                filter: drop-shadow(
+                    0 0 20px #ff99c880
+                );
+            }
+        }
+
+
+        /* ================= BIRTHDAY DATE ================= */
+
+        .date {
+            color: #ffdfa1;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 18px;
+            font-weight: bold;
+
+            letter-spacing: 5px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+        }
+
+
+        /* ================= CENTERED PHOTO ALBUM ================= */
+
+        .album {
+            position: relative;
+
+            width: 100%;
+            max-width: 1000px;
+            min-width: 0;
+
+            text-align: center;
+
+            margin: auto;
+        }
+
+
+        /* ================================================== */
+        /* NEW AUTOMATIC RESIZING PICTURE PANEL               */
+        /* ================================================== */
+
+        .photo-frame {
+            position: relative;
+
+            width: 100%;
+            max-width: 100%;
+
+            height: 800px;
+
+            margin: auto;
+            padding: 10px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            border: 2px solid #ffdf9c99;
+            border-radius: 25px;
+
+            background: radial-gradient(
+                ellipse,
+                #302047,
+                #100a1d
+            );
+
+            box-shadow:
+                0 0 0 5px #edc48014,
+                0 0 20px #ffcf8a55,
+                0 0 50px #ff99c844,
+                0 20px 60px #00000099;
+
+            overflow: hidden;
+
+            /* Smoothly resize the picture panel */
+
+            transition:
+                width 0.9s ease-in-out,
+                height 0.9s ease-in-out;
+        }
+
+
+        /* ================= ORIGINAL IMAGE PROPORTIONS ================= */
+
+        .photo {
+            position: absolute;
+
+            top: 10px;
+            left: 10px;
+
+            width: calc(100% - 20px);
+            height: calc(100% - 20px);
+
+            /* No cropping, stretching or distortion */
+
+            object-fit: contain;
+            object-position: center;
+
+            border-radius: 15px;
+
+            opacity: 0;
+            z-index: 1;
+
+            transition: opacity 0.9s ease-in-out;
+        }
+
+        .photo.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+
+        /* ================= FRAME SPARKLES ================= */
+
+        .spark {
+            position: absolute;
+
+            font-size: 38px;
+
+            color: #ffe6a2;
+
+            z-index: 3;
+
+            text-shadow: 0 0 15px #fbe6b5;
+
+            pointer-events: none;
+
+            animation: sparkGlow 2s infinite alternate;
+        }
+
+        .spark.one {
+            top: -15px;
+            left: 10px;
+        }
+
+        .spark.two {
+            right: 10px;
+            bottom: 90px;
+
+            font-size: 30px;
+        }
+
+        @keyframes sparkGlow {
+
+            from {
+                opacity: 0.5;
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.15);
+            }
+        }
+
+
+        /* ================= PHOTO CAPTION ================= */
+
+        .caption {
+            color: #f4d6e8;
+
+            font-size: 18px;
+
+            margin-top: 18px;
+        }
+
+
+        /* ================= PHOTO ALBUM CONTROLS ================= */
+
+        .controls {
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            gap: 12px;
+
+            margin-top: 18px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+
+            border: none;
+            border-radius: 20px;
+
+            background: #ffffff44;
+
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            width: 32px;
+
+            background: linear-gradient(
+                90deg,
+                #ffd599,
+                #f29cce
+            );
+
+            box-shadow: 0 0 12px #ffc5df;
+        }
+
+        .replay {
+            margin-left: 10px;
+
+            padding: 10px 18px;
+
+            color: #ffdfbd;
+            background: #ffffff08;
+
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+
+            border: 1px solid #ffcc9955;
+            border-radius: 30px;
+
+            transition: 0.3s;
+        }
+
+        .replay:hover {
+            background: #ff99c833;
+
+            box-shadow: 0 0 15px #ff99c855;
+        }
+
+
+        /* ================= PROGRESS BAR ================= */
+
+        .progress {
+            width: 120px;
+            height: 3px;
+
+            margin: 18px auto 0;
+
+            background: #ffffff22;
+
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0;
+            height: 100%;
+
+            background: linear-gradient(
+                90deg,
+                #bca5ff,
+                #ffce99
+            );
+        }
+
+        .progress.play .progress-bar {
+            animation: progress 5s linear forwards;
+        }
+
+        @keyframes progress {
+
+            to {
+                width: 100%;
+            }
+        }
+
+
+        /* ================= COMPLETE BIRTHDAY MESSAGE ================= */
+
+        .message {
+            width: 100%;
+            max-width: 1000px;
+
+            text-align: center;
+
+            margin: auto;
+            padding: 15px 0;
+        }
+
+
+        /* ================= GOLDEN DECORATION ================= */
+
+        .decoration {
+            color: #ffdb91;
+
+            font-size: 22px;
+            letter-spacing: 8px;
+
+            margin: 15px 0 25px;
+        }
+
+
+        /* ================= BIRTHDAY WISH ================= */
+
+        .wish {
+            font-size: 23px;
+
+            color: #f7e4f5;
+            line-height: 1.8;
+
+            text-shadow: 0 2px 8px #000000;
+        }
+
+        .extra-wish {
+            margin-top: 20px;
+
+            color: #ffd8a5;
+
+            font-size: 20px;
+            font-style: italic;
+
+            line-height: 1.8;
+
+            text-shadow: 0 2px 8px #000000;
+        }
+
+
+        /* ================= SPECIAL BIRTHDAY WISH ================= */
+
+        .special-wish {
+            margin-top: 25px;
+            padding: 25px;
+
+            color: #fff0c9;
+
+            font-size: 20px;
+            font-style: italic;
+
+            line-height: 1.8;
+            text-align: center;
+
+            background: #251239c9;
+
+            border-left: 3px solid #ffbcdf;
+            border-radius: 12px;
+
+            box-shadow: 0 0 20px #ff99c820;
+        }
+
+
+        /* ================= PERSONAL APOLOGY MESSAGE ================= */
+
+        .apology-message {
+            margin-top: 25px;
+            padding: 25px;
+
+            text-align: center;
+
+            border: 1px solid #ff99c866;
+            border-radius: 16px;
+
+            background: linear-gradient(
+                135deg,
+                #3b163be6,
+                #1d1639e6
+            );
+
+            box-shadow: 0 0 25px #ff69b425;
+        }
+
+        .apology-title {
+            font-size: 22px;
+            font-style: italic;
+
+            color: #ffbcdf;
+
+            margin-bottom: 12px;
+        }
+
+        .apology-message p {
+            color: #fff0f5;
+
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+
+        /* ================= FINAL BIRTHDAY MESSAGE ================= */
+
+        .final-message {
+            margin-top: 25px;
+
+            font-size: 23px;
+            line-height: 1.7;
+
+            color: #ffe0a1;
+
+            text-align: center;
+        }
+
+        .day-is-yours {
+            display: block;
+
+            margin-top: 20px;
+
+            font-size: clamp(25px, 4vw, 45px);
+
+            background: linear-gradient(
+                90deg,
+                #ffd700,
+                #ff69b4,
+                #c6a7ff,
+                #ffdb91
+            );
+
+            background-size: 300%;
+
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            color: transparent;
+
+            animation: rainbowText 5s linear infinite;
+        }
+
+        .enjoy-day {
+            display: block;
+
+            margin-top: 10px;
+
+            font-size: 28px;
+            font-style: italic;
+
+            color: #ff9dc9;
+
+            text-shadow: 0 0 20px #ff609d70;
+        }
+
+        @keyframes rainbowText {
+
+            0% {
+                background-position: 0%;
+            }
+
+            100% {
+                background-position: 300%;
+            }
+        }
+
+
+        /* ================= HEARTBEAT ================= */
+
+        .heart {
+            display: inline-block;
+
+            color: #ff609d;
+
+            animation: heartbeat
+                1s infinite alternate;
+        }
+
+        @keyframes heartbeat {
+
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.3);
+            }
+        }
+
+
+        /* ================= IMAGE LOADING SOLUTION ================= */
+
+        .image-error {
+            position: relative;
+
+            z-index: 4;
+
+            background: #140c25ee;
+
+            padding: 25px;
+            margin: 15px;
+
+            border-radius: 15px;
+
+            text-align: center;
+        }
+
+        .image-error[hidden] {
+            display: none;
+        }
+
+        .image-error p {
+            color: #ffd8a5;
+
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .image-button {
+            display: block;
+
+            background: #edb7da;
+            color: #210b26;
+
+            padding: 12px 18px;
+            margin: 10px auto;
+
+            border-radius: 25px;
+
+            cursor: pointer;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            position: relative;
+
+            z-index: 1;
+
+            color: #dabcd9;
+
+            text-align: center;
+
+            font-size: 15px;
+
+            padding: 15px 20px 25px;
+        }
+
+
+        /* ================= TABLET RESPONSIVE ================= */
+
+        @media (max-width: 1100px) {
+
+            .container {
+                padding: 90px 30px 35px;
+
+                gap: 30px;
+            }
+
+            .photo-frame {
+                height: clamp(440px, 70vh, 700px);
+            }
+
+            .moon {
+                width: 60px;
+                height: 60px;
+
+                top: 15px;
+                left: 15px;
+            }
+
+        }
+
+
+        /* ================= MOBILE RESPONSIVE ================= */
+
+        @media (max-width: 780px) {
+
+            .container {
+                padding: 100px 15px 25px;
+
+                gap: 25px;
+            }
+
+            .birthday-header h1 {
+                font-size: clamp(35px, 9vw, 65px);
+            }
+
+            .date {
+                font-size: 14px;
+                letter-spacing: 3px;
+            }
+
+            .album {
+                width: 100%;
+
+                max-width: 850px;
+            }
+
+            .photo-frame {
+                width: 100%;
+
+                height: min(125vw, 650px);
+            }
+
+            .message {
+                width: 100%;
+
+                padding: 10px;
+            }
+
+            .wish {
+                font-size: 19px;
+            }
+
+            .extra-wish {
+                font-size: 17px;
+            }
+
+            .special-wish {
+                font-size: 18px;
+
+                padding: 18px;
+            }
+
+            .apology-message {
+                padding: 18px;
+            }
+
+            .apology-message p {
+                font-size: 17px;
+            }
+
+            .moon {
+                width: 65px;
+                height: 65px;
+            }
+
+            .moon::before {
+                width: 16px;
+                height: 16px;
+
+                top: 12px;
+                left: 12px;
+            }
+
+            .moon::after {
+                width: 12px;
+                height: 12px;
+
+                bottom: 12px;
+                right: 12px;
+            }
+
+        }
+
+
+        /* ================= REDUCED MOTION ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .party-container {
+                display: none;
+            }
+
+            .star,
+            .moon,
+            .shooting-star,
+            .birthday-name,
+            .spark,
+            .heart,
+            .day-is-yours {
+                animation: none;
+            }
+
+            .photo-frame,
+            .photo {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NIGHT SKY ================= -->
+
+    <div class="sky" aria-hidden="true">
+
+        <div id="stars"></div>
+
+        <div class="moon"></div>
+
+        <div class="shooting-star"></div>
+
+    </div>
+
+
+    <!-- ================= CONTINUOUS PARTY EFFECTS ================= -->
+
+    <div
+        class="party-container"
+        id="partyContainer"
+        aria-hidden="true">
+    </div>
+
+
+
+    <!-- ================= MAIN WEBSITE ================= -->
+
+    <main class="container">
+
+
+        <!-- ================= TOP BIRTHDAY HEADING ================= -->
+
+        <header class="birthday-header">
+
+            <h1>
+
+                Happy Birthday
+
+                <span class="birthday-name">
+
+                    Pritha!
+
+                </span>
+
+            </h1>
+
+
+            <div class="date">
+
+                ✦ 25th December ✦
+
+            </div>
+
+        </header>
+
+
+
+
+        <!-- ================= AUTOMATICALLY RESIZING PHOTO ALBUM ================= -->
+
+        <section class="album">
+
+
+            <span class="spark one">✦</span>
+
+            <span class="spark two">✧</span>
+
+
+            <!-- IMPORTANT: Added ID to the picture panel -->
+
+            <div class="photo-frame" id="photoFrame">
+
+
+                <!-- FIRST PHOTO: BIRTHDAY GIRL -->
+
+                <img
+                    id="photo1"
+                    class="photo active"
+                    alt="Pritha cutting her birthday cake"
+                >
+
+
+                <!-- SECOND PHOTO: BIRTHDAY GIRL AND FRIENDS -->
+
+                <img
+                    id="photo2"
+                    class="photo"
+                    alt="Pritha celebrating with her friends"
+                    aria-hidden="true"
+                >
+
+
+                <!-- IMAGE LOADING ERROR SOLUTION -->
+
+                <div
+                    class="image-error"
+                    id="imageError"
+                    hidden
+                >
+
+                    <p id="errorMessage">
+
+                        Please select your birthday photos.
+
+                    </p>
+
+
+                    <label class="image-button">
+
+                        Select Birthday Girl Photo
+
+                        <input
+                            type="file"
+                            accept="image/*"
+                            id="selectPhoto1"
+                            class="file-input"
+                        >
+
+                    </label>
+
+
+                    <label class="image-button">
+
+                        Select Friends Photo
+
+                        <input
+                            type="file"
+                            accept="image/*"
+                            id="selectPhoto2"
+                            class="file-input"
+                        >
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PHOTO CAPTION -->
+
+            <p class="caption" id="caption" aria-live="polite">
+
+                A special moment for the birthday girl
+
+            </p>
+
+
+
+            <!-- ALBUM CONTROL BUTTONS -->
+
+            <div class="controls">
+
+
+                <button
+                    class="dot active"
+                    id="dot1"
+                    aria-label="Show first picture"
+                    aria-pressed="true">
+                </button>
+
+
+                <button
+                    class="dot"
+                    id="dot2"
+                    aria-label="Show second picture"
+                    aria-pressed="false">
+                </button>
+
+
+                <button
+                    class="replay"
+                    id="replay">
+
+                    ↻ Replay Surprise
+
+                </button>
+
+            </div>
+
+
+
+            <!-- PROGRESS BAR -->
+
+            <div class="progress" id="progress">
+
+                <div class="progress-bar"></div>
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- ================= BIRTHDAY MESSAGE BELOW PHOTO ================= -->
+
+        <section class="message">
+
+
+            <div class="decoration">
+
+                ── ✧ ──
+
+            </div>
+
+
+            <p class="wish">
+
+                On this day, you came into the world
+                and made your parents and all of us
+                very proud.
+
+            </p>
+
+
+            <p class="extra-wish">
+
+                May your life always shine as brightly
+                as the stars.
+
+                May your birthday be filled with happiness,
+                love and beautiful memories.
+
+                <span class="heart">♥</span>
+
+            </p>
+
+
+
+
+            <!-- SPECIAL BIRTHDAY WISH -->
+
+            <div class="special-wish">
+
+
+                <strong>
+
+                    Many many happy returns of the Day.
+
+                </strong>
+
+
+                <br>
+
+
+                God bless You.
+
+                All Your dreams come true.
+
+                I pray to God that You may achieve
+                all things which you want to achieve
+                in the life and it is the best year
+                in your life.
+
+
+            </div>
+
+
+
+
+            <!-- PERSONAL APOLOGY MESSAGE -->
+
+            <div class="apology-message">
+
+
+                <div class="apology-title">
+
+                    I want to tell something...
+
+                </div>
+
+
+                <p>
+
+                        I have not nothing that I can gift you. I have only this which I am making by my uniqueness,thoughts and Love, As You can feel special for few time. 
+                        Accept this small gift from Your Friend.
+
+                </p>
+
+            </div>
+
+
+
+
+            <!-- FINAL BIRTHDAY MESSAGE -->
+
+            <div class="final-message">
+
+
+                Once Again Happy Birthday 🎂.
+
+
+                <strong class="day-is-yours">
+
+                    DAY IS YOURS PRITHA💖.
+
+                </strong>
+
+
+                <strong class="enjoy-day">
+
+                    Enjoy Your Day
+
+                </strong>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        Made with love, for your special day
+
+        <span class="heart">♥</span>
+
+    </footer>
+
+
+
+
+
+    <script>
+
+
+        // ================= CREATE COLORFUL STARS =================
+
+
+        const starsContainer =
+            document.getElementById("stars");
+
+
+        const starColors = [
+
+            "#ffffff",
+
+            "#fff1b4",
+
+            "#e8c6ff",
+
+            "#b8d9ff",
+
+            "#ffb8df",
+
+            "#ffd700"
+
+        ];
+
+
+        function createStars() {
+
+
+            for (let i = 0; i < 300; i++) {
+
+
+                const star =
+                    document.createElement("div");
+
+                star.className = "star";
+
+
+                const size =
+                    Math.random() * 3 + 1;
+
+
+                const color =
+                    starColors[
+                        Math.floor(
+                            Math.random() * starColors.length
+                        )
+                    ];
+
+
+                star.style.width = size + "px";
+
+                star.style.height = size + "px";
+
+
+                star.style.left =
+                    Math.random() * 100 + "%";
+
+
+                star.style.top =
+                    Math.random() * 100 + "%";
+
+
+                star.style.setProperty(
+                    "--color",
+                    color
+                );
+
+
+                star.style.setProperty(
+                    "--duration",
+                    Math.random() * 3 + 1 + "s"
+                );
+
+
+                star.style.setProperty(
+                    "--delay",
+                    -Math.random() * 5 + "s"
+                );
+
+
+                starsContainer.appendChild(star);
+
+            }
+
+        }
+
+
+        createStars();
+
+
+
+
+
+        // ================= CONTINUOUS PARTY ANIMATIONS =================
+
+
+        const partyContainer =
+            document.getElementById("partyContainer");
+
+
+        const partyColors = [
+
+            "#ff5252",
+
+            "#ffcc00",
+
+            "#ff69b4",
+
+            "#00e5ff",
+
+            "#a78bfa",
+
+            "#ffffff",
+
+            "#00ff88",
+
+            "#ff9800"
+
+        ];
+
+
+        function randomColor() {
+
+
+            return partyColors[
+                Math.floor(
+                    Math.random() * partyColors.length
+                )
+            ];
+
+        }
+
+
+
+
+        // ================= CONTINUOUS PARTY PAPERS =================
+
+
+        function createPartyPapers() {
+
+
+            for (let i = 0; i < 100; i++) {
+
+
+                const paper =
+                    document.createElement("div");
+
+
+                paper.className = "party-paper";
+
+
+                const duration =
+                    Math.random() * 7 + 5;
+
+
+                paper.style.left =
+                    Math.random() * 100 + "%";
+
+
+                paper.style.width =
+                    Math.random() * 7 + 4 + "px";
+
+
+                paper.style.height =
+                    Math.random() * 12 + 6 + "px";
+
+
+                paper.style.setProperty(
+                    "--color",
+                    randomColor()
+                );
+
+
+                paper.style.setProperty(
+                    "--duration",
+                    duration + "s"
+                );
+
+
+                paper.style.setProperty(
+                    "--delay",
+                    -Math.random() * duration + "s"
+                );
+
+
+                paper.style.setProperty(
+                    "--drift",
+                    Math.random() * 200 - 100 + "px"
+                );
+
+
+                partyContainer.appendChild(paper);
+
+            }
+
+        }
+
+
+
+
+        // ================= CONTINUOUS COLORFUL RIBBONS =================
+
+
+        function createRibbons() {
+
+
+            for (let i = 0; i < 30; i++) {
+
+
+                const ribbon =
+                    document.createElement("div");
+
+
+                ribbon.className = "ribbon";
+
+
+                const duration =
+                    Math.random() * 7 + 5;
+
+
+                ribbon.style.left =
+                    Math.random() * 100 + "%";
+
+
+                ribbon.style.setProperty(
+                    "--color",
+                    randomColor()
+                );
+
+
+                ribbon.style.setProperty(
+                    "--duration",
+                    duration + "s"
+                );
+
+
+                ribbon.style.setProperty(
+                    "--delay",
+                    -Math.random() * duration + "s"
+                );
+
+
+                partyContainer.appendChild(ribbon);
+
+            }
+
+        }
+
+
+
+
+        // ================= CONTINUOUS SNOWFLAKES =================
+
+
+        function createSnowflakes() {
+
+
+            const snowSymbols = [
+
+                "❄",
+
+                "❅",
+
+                "❆",
+
+                "•"
+
+            ];
+
+
+            for (let i = 0; i < 100; i++) {
+
+
+                const snow =
+                    document.createElement("div");
+
+
+                snow.className = "snowflake";
+
+
+                snow.textContent =
+                    snowSymbols[
+                        Math.floor(
+                            Math.random() * snowSymbols.length
+                        )
+                    ];
+
+
+                const duration =
+                    Math.random() * 10 + 7;
+
+
+                snow.style.left =
+                    Math.random() * 100 + "%";
+
+
+                snow.style.fontSize =
+                    Math.random() * 12 + 6 + "px";
+
+
+                snow.style.setProperty(
+                    "--duration",
+                    duration + "s"
+                );
+
+
+                snow.style.setProperty(
+                    "--delay",
+                    -Math.random() * duration + "s"
+                );
+
+
+                snow.style.setProperty(
+                    "--drift",
+                    Math.random() * 100 - 50 + "px"
+                );
+
+
+                partyContainer.appendChild(snow);
+
+            }
+
+        }
+
+
+
+
+        // ================= CONTINUOUS FLOATING HEARTS =================
+
+
+        function createHearts() {
+
+
+            const hearts = [
+
+                "♥",
+
+                "♡",
+
+                "💖"
+
+            ];
+
+
+            for (let i = 0; i < 20; i++) {
+
+
+                const heart =
+                    document.createElement("div");
+
+
+                heart.className = "floating-heart";
+
+
+                heart.textContent =
+                    hearts[i % hearts.length];
+
+
+                const duration =
+                    Math.random() * 8 + 7;
+
+
+                heart.style.left =
+                    Math.random() * 100 + "%";
+
+
+                heart.style.fontSize =
+                    Math.random() * 16 + 10 + "px";
+
+
+                heart.style.setProperty(
+                    "--duration",
+                    duration + "s"
+                );
+
+
+                heart.style.setProperty(
+                    "--delay",
+                    -Math.random() * duration + "s"
+                );
+
+
+                partyContainer.appendChild(heart);
+
+            }
+
+        }
+
+
+
+
+        // ================= START CONTINUOUS CELEBRATION =================
+
+
+        createPartyPapers();
+
+        createRibbons();
+
+        createSnowflakes();
+
+        createHearts();
+
+
+
+
+
+        // ================= GET HTML ELEMENTS =================
+
+
+        const photoFrame =
+            document.getElementById("photoFrame");
+
+
+        const album =
+            document.querySelector(".album");
+
+
+        const photo1 =
+            document.getElementById("photo1");
+
+
+        const photo2 =
+            document.getElementById("photo2");
+
+
+        const dot1 =
+            document.getElementById("dot1");
+
+
+        const dot2 =
+            document.getElementById("dot2");
+
+
+        const caption =
+            document.getElementById("caption");
+
+
+        const progress =
+            document.getElementById("progress");
+
+
+        const replay =
+            document.getElementById("replay");
+
+
+        const imageError =
+            document.getElementById("imageError");
+
+
+        const errorMessage =
+            document.getElementById("errorMessage");
+
+
+
+
+        let slideshowTimer;
+
+        let image1Loaded = false;
+
+        let image2Loaded = false;
+
+
+        // Remember which photo is currently displayed
+
+        let currentPhoto = 1;
+
+
+
+
+
+        // ================================================== //
+        // NEW FUNCTION: AUTOMATICALLY RESIZE THE PHOTO PANEL //
+        // ================================================== //
+
+
+        function resizePhotoFrame(image) {
+
+
+            // Do not resize until the image is fully loaded
+
+            if (
+                !image.naturalWidth ||
+                !image.naturalHeight ||
+                !photo1.naturalWidth ||
+                !photo1.naturalHeight
+            ) {
+
+                return;
+
+            }
+
+
+
+            // Maximum panel height for desktop
+
+            let maximumHeight = 800;
+
+
+
+            // Maximum panel height for tablet
+
+            if (window.innerWidth <= 1100) {
+
+                maximumHeight = Math.min(
+
+                    700,
+
+                    Math.max(
+
+                        440,
+
+                        window.innerHeight * 0.70
+
+                    )
+
+                );
+
+            }
+
+
+
+            // Maximum panel height for mobile
+
+            if (window.innerWidth <= 780) {
+
+                maximumHeight = Math.min(
+
+                    window.innerWidth * 1.25,
+
+                    650
+
+                );
+
+            }
+
+
+
+            // Account for frame padding and borders
+
+            const frameSpace = 24;
+
+
+
+            // Calculate the maximum available image width
+
+            const availableWidth = Math.max(
+
+                1,
+
+                album.clientWidth - frameSpace
+
+            );
+
+
+
+            // Calculate the maximum available image height
+
+            const availableHeight = Math.max(
+
+                1,
+
+                maximumHeight - frameSpace
+
+            );
+
+
+
+            // Original width-to-height ratio of the first photo
+
+            const firstPhotoRatio =
+
+                photo1.naturalWidth /
+
+                photo1.naturalHeight;
+
+
+
+            // Maintain a consistent image width
+
+            const preferredWidth = Math.min(
+
+                availableWidth,
+
+                availableHeight * firstPhotoRatio
+
+            );
+
+
+
+            // Get the actual original dimensions
+            // of the selected picture
+
+            const originalWidth = image.naturalWidth;
+
+            const originalHeight = image.naturalHeight;
+
+
+
+            // Calculate the proportional image scale
+
+            const scale = Math.min(
+
+                preferredWidth / originalWidth,
+
+                availableHeight / originalHeight
+
+            );
+
+
+
+            // Calculate the new picture dimensions
+
+            const newWidth =
+
+                originalWidth * scale;
+
+
+            const newHeight =
+
+                originalHeight * scale;
+
+
+
+            // Automatically update the photo panel width
+
+            photoFrame.style.width =
+
+                newWidth + frameSpace + "px";
+
+
+
+            // Automatically update the photo panel height
+
+            photoFrame.style.height =
+
+                newHeight + frameSpace + "px";
+
+        }
+
+
+
+
+
+        // ================= IMAGE LOADING FUNCTION =================
+
+
+        async function loadImage(image, paths) {
+
+
+            for (const path of paths) {
+
+
+                try {
+
+                    image.src = path;
+
+
+                    await image.decode();
+
+
+
+                    if (
+                        image.naturalWidth > 0 &&
+                        image.naturalHeight > 0
+                    ) {
+
+                        return true;
+
+                    }
+
+
+                } catch (error) {
+
+
+                    // Try the next available image path
+
+                }
+
+            }
+
+
+            image.removeAttribute("src");
+
+
+            return false;
+
+        }
+
+
+
+
+
+        // ================= LOAD BOTH ORIGINAL PICTURES =================
+
+
+        async function initializePhotos() {
+
+
+            const results = await Promise.all([
+
+
+                // First picture: Birthday Girl
+
+                loadImage(photo1, [
+
+                    "./Santa_Pritha.webp",
+
+                    "./pritha.webp",
+
+                    "./Santa_Pritha.jpg",
+
+                    "./Santa_Pritha.png",
+
+                    "./assets/pritha.webp",
+
+                    "./Santa-Themed Birthday Cake Cutting(2).webp"
+
+                ]),
+
+
+
+                // Second picture: Birthday Girl and Friends
+
+                loadImage(photo2, [
+
+                    "./friends.webp",
+
+                    "./friends.jpg",
+
+                    "./friends.png",
+
+                    "./assets/friends.webp",
+
+                    "./Santa-Themed Birthday Cake Celebration2.webp"
+
+                ])
+
+
+            ]);
+
+
+
+            image1Loaded = results[0];
+
+            image2Loaded = results[1];
+
+
+
+            checkImages();
+
+        }
+
+
+
+
+
+        // ================= CHECK IMAGE LOADING =================
+
+
+        function checkImages() {
+
+
+            if (image1Loaded && image2Loaded) {
+
+
+                imageError.hidden = true;
+
+
+                startSlideshow();
+
+
+            } else {
+
+
+                clearTimeout(slideshowTimer);
+
+
+                progress.classList.remove("play");
+
+
+                imageError.hidden = false;
+
+
+
+                if (!image1Loaded && !image2Loaded) {
+
+
+                    errorMessage.innerText =
+
+                        "Please select both birthday photos.";
+
+
+                } else if (!image1Loaded) {
+
+
+                    errorMessage.innerText =
+
+                        "Please select the birthday girl's photo.";
+
+
+                } else {
+
+
+                    errorMessage.innerText =
+
+                        "Please select the friends' photo.";
+
+                }
+
+            }
+
+        }
+
+
+
+
+
+        // ================= MANUAL FIRST PHOTO SELECTION =================
+
+
+        document.getElementById("selectPhoto1")
+
+            .addEventListener("change", function(event) {
+
+
+                const file = event.target.files[0];
+
+
+                if (!file) return;
+
+
+
+                const reader = new FileReader();
+
+
+
+                reader.onload = async function(e) {
+
+
+                    image1Loaded = await loadImage(
+
+                        photo1,
+
+                        [e.target.result]
+
+                    );
+
+
+                    checkImages();
+
+                };
+
+
+                reader.readAsDataURL(file);
+
+            });
+
+
+
+
+
+        // ================= MANUAL SECOND PHOTO SELECTION =================
+
+
+        document.getElementById("selectPhoto2")
+
+            .addEventListener("change", function(event) {
+
+
+                const file = event.target.files[0];
+
+
+                if (!file) return;
+
+
+
+                const reader = new FileReader();
+
+
+
+                reader.onload = async function(e) {
+
+
+                    image2Loaded = await loadImage(
+
+                        photo2,
+
+                        [e.target.result]
+
+                    );
+
+
+                    checkImages();
+
+                };
+
+
+                reader.readAsDataURL(file);
+
+            });
+
+
+
+
+
+
+        // ================================================== //
+        // UPDATED FUNCTION: SHOW PHOTO AND RESIZE ITS PANEL  //
+        // ================================================== //
+
+
+        function showPhoto(photoNumber) {
+
+
+            if (!image1Loaded || !image2Loaded) {
+
+
+                checkImages();
+
+
+                return;
+
+            }
+
+
+
+            clearTimeout(slideshowTimer);
+
+
+            progress.classList.remove("play");
+
+
+
+            // Remember the currently displayed photo
+
+            currentPhoto = photoNumber;
+
+
+
+
+            if (photoNumber === 1) {
+
+
+                // Display first picture
+
+                photo1.classList.add("active");
+
+                photo2.classList.remove("active");
+
+
+                photo1.setAttribute("aria-hidden", "false");
+
+                photo2.setAttribute("aria-hidden", "true");
+
+
+                dot1.classList.add("active");
+
+                dot2.classList.remove("active");
+
+
+                dot1.setAttribute("aria-pressed", "true");
+
+                dot2.setAttribute("aria-pressed", "false");
+
+
+
+                caption.innerText =
+
+                    "A special moment for the birthday girl";
+
+
+
+                // Resize panel according to first picture
+
+                resizePhotoFrame(photo1);
+
+
+
+
+            } else {
+
+
+                // Display second picture
+
+                photo1.classList.remove("active");
+
+                photo2.classList.add("active");
+
+
+                photo1.setAttribute("aria-hidden", "true");
+
+                photo2.setAttribute("aria-hidden", "false");
+
+
+                dot1.classList.remove("active");
+
+                dot2.classList.add("active");
+
+
+                dot1.setAttribute("aria-pressed", "false");
+
+                dot2.setAttribute("aria-pressed", "true");
+
+
+
+                caption.innerText =
+
+                    "Celebrating together with friends";
+
+
+
+                // Automatically resize the panel
+                // according to the second picture
+
+                resizePhotoFrame(photo2);
+
+
+            }
+
+        }
+
+
+
+
+
+        // ================= START PHOTO SLIDESHOW =================
+
+
+        function startSlideshow() {
+
+
+            if (!image1Loaded || !image2Loaded) {
+
+
+                checkImages();
+
+
+                return;
+
+            }
+
+
+
+            clearTimeout(slideshowTimer);
+
+
+
+            // Display first picture
+
+            showPhoto(1);
+
+
+
+            // Restart the progress bar
+
+            progress.classList.remove("play");
+
+
+            void progress.offsetWidth;
+
+
+            progress.classList.add("play");
+
+
+
+            // Display the second picture after 5 seconds
+
+            slideshowTimer = setTimeout(function() {
+
+
+                // The panel will also automatically resize
+
+                showPhoto(2);
+
+
+            }, 5000);
+
+        }
+
+
+
+
+
+        // ================= AUTOMATIC SCREEN RESIZING =================
+
+
+        window.addEventListener("resize", function() {
+
+
+            if (!image1Loaded || !image2Loaded) {
+
+                return;
+
+            }
+
+
+            if (currentPhoto === 1) {
+
+
+                resizePhotoFrame(photo1);
+
+
+            } else {
+
+
+                resizePhotoFrame(photo2);
+
+
+            }
+
+        });
+
+
+
+
+
+        // ================= BUTTON EVENTS =================
+
+
+        dot1.addEventListener(
+
+            "click",
+
+            startSlideshow
+
+        );
+
+
+        dot2.addEventListener("click", function() {
+
+
+            showPhoto(2);
+
+        });
+
+
+        replay.addEventListener(
+
+            "click",
+
+            startSlideshow
+
+        );
+
+
+
+
+
+        // ================= START THE WEBSITE =================
+
+
+        initializePhotos();
+
+
+    </script>
+
+</body>
+
+</html>
